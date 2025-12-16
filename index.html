@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToddlerDiffusion: Interactive Structured Image Generation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- Title -->
+            <h1 class="hero-title">
+                <span class="gradient-text">ToddlerDiffusion</span>: 
+                <span class="subtitle">Interactive Structured Image Generation with Cascaded Schrödinger Bridge</span>
+            </h1>
+            
+            <!-- Action Buttons -->
+            <!-- UPDATE: Replace # with your actual URLs below -->
+            <div class="action-buttons">
+                <a href="https://arxiv.org/abs/2311.14542" class="btn btn-primary" title="Read the paper">
+                    <i class="fas fa-file-pdf"></i>
+                    Paper
+                </a>
+                <a href="https://github.com/eslambakr/toddler_diffusion_ICLR2025" class="btn btn-secondary" title="View code on GitHub">
+                    <i class="fab fa-github"></i>
+                    Code
+                </a>
+                <a href="https://youtu.be/txpK4pa5WgA" class="btn btn-secondary" title="Watch video demo">
+                    <i class="fab fa-youtube"></i>
+                    Video
+                </a>
+                <a href="#citation" class="btn btn-outline" title="Cite this work">
+                    <i class="fas fa-quote-right"></i>
+                    BibTeX
+                </a>
+            </div>
+
+            <!-- GIF Grid -->
+            <div class="gif-grid">
+                <div class="gif-card" data-index="0">
+                    <div class="gif-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+                <div class="gif-card" data-index="1">
+                    <div class="gif-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+                <div class="gif-card" data-index="2">
+                    <div class="gif-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+                <div class="gif-card" data-index="3">
+                    <div class="gif-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+                <div class="gif-card" data-index="4">
+                    <div class="gif-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Highlights -->
+            <div class="highlights">
+                <div class="highlight-item">
+                    <div class="highlight-icon">⚡</div>
+                    <div class="highlight-text">
+                        <strong>2× Faster</strong>
+                        <span>Than LDM</span>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎯</div>
+                    <div class="highlight-text">
+                        <strong>3× Smaller</strong>
+                        <span>Architecture</span>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">✨</div>
+                    <div class="highlight-text">
+                        <strong>Interactive</strong>
+                        <span>Editing Control</span>
+                    </div>
+                </div>
+                <div class="highlight-item">
+                    <div class="highlight-icon">🎨</div>
+                    <div class="highlight-text">
+                        <strong>Multi-Modal</strong>
+                        <span>Generation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract Section -->
+    <section class="abstract-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">📄</div>
+                <h2 class="section-title">Abstract</h2>
+            </div>
+            
+            <div class="abstract-content">
+                <p class="abstract-text">
+                    Diffusion models break down the challenging task of generating data from high-dimensional distributions into a series of easier denoising steps. Inspired by this paradigm, we propose a novel approach that extends the diffusion framework into modality space, decomposing the complex task of RGB image generation into simpler, interpretable stages. Our method, termed <strong>ToddlerDiffusion</strong>, cascades modality-specific models, each responsible for generating an intermediate representation, such as contours, palettes, and detailed textures, ultimately culminating in a high-quality RGB image.
+                </p>
+                
+                <p class="abstract-text">
+                    Instead of relying on the naive LDM concatenation conditioning mechanism to connect the different stages together, we employ <strong>Schrödinger Bridge</strong> to determine the optimal transport between different modalities. Although employing a cascaded pipeline introduces more stages, which could lead to a more complex architecture, each stage is meticulously formulated for efficiency and accuracy, surpassing Stable-Diffusion (LDM) performance.
+                </p>
+                
+                <p class="abstract-text">
+                    Modality composition not only enhances overall performance but enables emerging properties such as <span class="highlight-number">consistent editing</span>, <span class="highlight-number">interaction capabilities</span>, <span class="highlight-number">high-level interpretability</span>, and <span class="highlight-number">faster convergence and sampling rate</span>. Extensive experiments on diverse datasets, including LSUN-Churches, ImageNet, CelebHQ, and LAION-Art, demonstrate the efficacy of our approach, consistently outperforming state-of-the-art methods. For instance, ToddlerDiffusion achieves notable efficiency, matching LDM performance on LSUN-Churches while operating <span class="highlight-number">2× faster</span> with a <span class="highlight-number">3× smaller architecture</span>.
+                </p>
+            </div>
+            
+            <!-- Horizontal Image -->
+            <div class="abstract-image">
+                <img src="figures/trajectory.png" alt="ToddlerDiffusion Methodology" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">🎯</div>
+                <h2 class="section-title">Overview</h2>
+            </div>
+            
+            <!-- Teaser Figure -->
+            <div class="teaser-figure">
+                <div class="overview-image">
+                    <img src="figures/overview_fig.png" alt="ToddlerDiffusion Methodology" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                </div>
+                <p class="image-caption">
+                    <strong>Figure 1:</strong> An overview of ToddlerDiffusion capabilities: 1) Speed-Up: Performing on par compared to LDM while being 2× faster, using 3× smaller architecture. 2) Interactivity: Producing intermediate outputs, e.g., sketch and palette. 3) Editing: Offering free, robust editing capabilities even for real images. 4) Robustness: Our method is robust against input condition perturbations, e.g., sketch sparsity.
+                </p>
+            </div>
+            
+            <!-- Capability Cards -->
+            <div class="capability-cards">
+                <div class="capability-card" data-index="0">
+                    <h3 class="card-title">Efficiency</h3>
+                    <div class="card-image">
+                        <div class="overview-image">
+                            <img src="figures/efficiency_fig.png" alt="ToddlerDiffusion Methodology" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        ToddlerDiffusion achieves 2× faster generation with 3× smaller architecture compared to LDM, while maintaining superior image quality and convergence speed.
+                    </p>
+                </div>
+                
+                <div class="capability-card" data-index="1">
+                    <h3 class="card-title">Editing</h3>
+                    <div class="card-image">
+                        <div class="overview-image">
+                            <img src="figures/editing_fig.png" alt="ToddlerDiffusion Methodology" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Interactive editing through sketch and palette manipulation, enabling precise control over generated content with consistent and predictable results.
+                    </p>
+                </div>
+                
+                <div class="capability-card" data-index="2">
+                    <h3 class="card-title">Real Image Editing</h3>
+                    <div class="card-image">
+                        <div class="overview-image">
+                            <img src="figures/realimg_editing_fig.png" alt="ToddlerDiffusion Methodology" style="width: 100%; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                        </div>
+                    </div>
+                    <p class="card-description">
+                        Robust editing capabilities extend to real images, allowing free-form modifications while preserving image quality and maintaining structural coherence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Citation Section -->
+    <section id="citation" class="citation-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-icon">📚</div>
+                <h2 class="section-title">Citation</h2>
+            </div>
+            
+            <div class="citation-content">
+                <p class="citation-text">
+                    If you find our work useful in your research, please consider citing:
+                </p>
+                
+                <div class="bibtex-box">
+                    <button class="copy-button" onclick="copyBibTeX()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                    <pre class="bibtex-code"><code>@inproceedings{bakrtoddlerdiffusion,
+    title={ToddlerDiffusion: Interactive Structured Image Generation with Cascaded Schr{\"o}dinger Bridge},
+    author={BAKR, Eslam Mohamed and Zhao, Liangbing and Hu, Vincent Tao and Cord, Matthieu and Perez, Patrick and Elhoseiny, Mohamed},
+    booktitle={The Thirteenth International Conference on Learning Representations}
+    }</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
